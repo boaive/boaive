@@ -35,22 +35,15 @@
 
 /* ── Accordion ─────────────────────────────────────────────── */
 
-/* Frosted panel, as in the Contact chapter: the camera rises into brighter water here. */
+/* Open rows on the water, like Studio's principles: no panel, so the two chapters read as one. */
 .list {
   grid-column: 1 / -1;
   margin-top: var(--space-7);
-  padding: 0 var(--space-5);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--ink-950) 62%, transparent);
-  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line-strong);
 }
 
 .item {
   position: relative;
-}
-
-.item + .item {
   border-top: 1px solid var(--line-strong);
 }
 
@@ -280,12 +273,6 @@
   .answer {
     grid-column: 2 / -1;
     font-size: 0.975rem;
-  }
-
-  .list {
-    padding: 0 var(--space-4);
-    backdrop-filter: none;
-    background: color-mix(in srgb, var(--ink-950) 78%, transparent);
   }
 
   .foot {

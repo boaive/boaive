@@ -35,7 +35,7 @@ export function FaqSection() {
         <FaqList items={faqCopy.items} />
 
         <div className={styles.foot} data-reveal="">
-          <p className={styles.footText}>
+          <p className={`${styles.footText} legible`}>
             <span className="mono">{faqCopy.closing.label}</span>
             <span>{faqCopy.closing.text}</span>
           </p>

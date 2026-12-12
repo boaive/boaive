@@ -94,7 +94,8 @@ export const digitalKeys: KeySpec[] = [
   { at: () => timeAt("outcome", 0.6), pos: () => dw(-8, 25, 27), look: () => dw(0, 6.5, 0), fov: 42, shift: [0, -0.06], shiftPortrait: [0, 0], backPortrait: 1.3 },
   { at: () => timeAt("outcome", 1), pos: () => dw(-13, 29, 21), look: () => dw(0, 8, 0), fov: 42, shift: [0, -0.06], shiftPortrait: [0, 0], backPortrait: 1.3 },
 
-  // Studio — rising toward the light
+  // Studio and FAQ — the same water, drifting slowly; then rising toward the light
   { at: () => timeAt("studio", 0.45), pos: () => dw(-9, 36, 13), look: () => dw(-2, 52, 2), fov: 46, shift: [0, 0], shiftPortrait: [0, 0] },
+  { at: () => timeAt("faq", 0.7), pos: () => dw(-8, 39, 12), look: () => dw(-2, 55, 2), fov: 46, shift: [0, 0], shiftPortrait: [0, 0] },
   { at: () => moments.surfaceSwap, pos: () => dw(-4, 50, 5), look: () => dw(0, 80, 0), fov: 50, shift: [0, 0], shiftPortrait: [0, 0], ease: "in" },
 ];

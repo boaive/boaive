@@ -132,8 +132,9 @@ export function DigitalWorld({ budget }: { budget: Budget }) {
     if (glow) glow.intensity = 0;
     const hemi = lightRig.hemi;
     const key = lightRig.key;
-    // Rising toward the light at the end of the Studio chapter.
-    const ascent = smoothstep(studioT + 0.45, endT, t);
+    // Rising toward the light at the end of the FAQ (the last chapter in the deep): Studio and
+    // the FAQ share the same water, then the light opens up on the way to the surface.
+    const ascent = smoothstep(timeAt("faq", 0.7), endT, t);
     if (hemi && key) {
       hemi.color.copy(C.hemiSky);
       hemi.groundColor.copy(C.hemiGround);

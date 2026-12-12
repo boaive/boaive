@@ -34,13 +34,13 @@ export function FaqList({ items }: { items: readonly Item[] }) {
                 onClick={() => setOpen(isOpen ? null : i)}
               >
                 <span className={`${styles.index} mono`}>{String(i + 1).padStart(2, "0")}</span>
-                <span className={`${styles.questionText} t-h4`}>{q}</span>
+                <span className={`${styles.questionText} t-h4 legible`}>{q}</span>
                 <span className={styles.toggle} aria-hidden="true" />
               </button>
             </h3>
             <div id={panelId} role="region" aria-labelledby={btnId} className={styles.panel} inert={!isOpen}>
               <div className={styles.panelInner}>
-                <p className={styles.answer}>{a}</p>
+                <p className={`${styles.answer} legible`}>{a}</p>
               </div>
             </div>
           </li>
