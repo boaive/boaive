@@ -17,6 +17,7 @@ const sceneFor: Record<ChapterId, BackdropScene> = {
   work: "deep",
   outcome: "deep",
   studio: "underwater",
+  faq: "underwater",
   contact: "dawn",
 };
 

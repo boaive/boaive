@@ -1,0 +1,312 @@
+/* FAQ — flowing chapter; layout mirrors StudioSection. */
+
+.section {
+  display: flex;
+  align-items: center;
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: calc(var(--header-h) + var(--space-9)) var(--gutter) var(--space-10);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--space-5);
+  row-gap: var(--space-6);
+}
+
+.inner > p:first-child {
+  grid-column: 1 / -1;
+}
+
+.heading {
+  grid-column: 1 / span 7;
+  max-width: 14ch;
+}
+
+.body {
+  grid-column: 8 / span 5;
+  display: grid;
+  gap: var(--space-4);
+  align-content: end;
+  color: var(--bone-100);
+}
+
+/* ── Accordion ─────────────────────────────────────────────── */
+
+/* Frosted panel, as in the Contact chapter: the camera rises into brighter water here. */
+.list {
+  grid-column: 1 / -1;
+  margin-top: var(--space-7);
+  padding: 0 var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--ink-950) 62%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.item {
+  position: relative;
+}
+
+.item + .item {
+  border-top: 1px solid var(--line-strong);
+}
+
+/* An ember rule draws across the open row's top border. */
+.item::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.item[data-open]::before {
+  transform: scaleX(1);
+}
+
+.question {
+  margin: 0;
+  font: inherit;
+}
+
+.trigger,
+.panelInner {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--space-5);
+}
+
+.trigger {
+  width: 100%;
+  align-items: baseline;
+  padding: var(--space-5) 0;
+  font: inherit;
+  text-align: left;
+  color: var(--bone-100);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--dur) var(--ease-out);
+}
+
+.trigger:hover,
+.item[data-open] .trigger {
+  color: var(--fg);
+}
+
+.index {
+  grid-column: 1;
+  font-size: var(--fs-micro);
+  color: var(--fg-subtle);
+  transition: color var(--dur) var(--ease-out);
+}
+
+.trigger:hover .index,
+.item[data-open] .index {
+  color: var(--accent-soft);
+}
+
+.questionText {
+  grid-column: 2 / span 9;
+  max-width: 34ch;
+  transition: translate var(--dur) var(--ease-out);
+}
+
+.trigger:hover .questionText {
+  translate: 3px 0;
+}
+
+/* Plus that becomes a minus on an ember tile. */
+.toggle {
+  grid-column: 12;
+  justify-self: end;
+  align-self: center;
+  position: relative;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: color-mix(in srgb, var(--ink-950) 35%, transparent);
+  backdrop-filter: blur(6px);
+  transition:
+    border-color var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out);
+}
+
+.toggle::before,
+.toggle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.8rem;
+  height: 1px;
+  background: currentColor;
+  translate: -50% -50%;
+  transition: rotate var(--dur-slow) var(--ease-out);
+}
+
+.toggle::after {
+  rotate: 90deg;
+}
+
+.trigger:hover .toggle {
+  border-color: var(--bone-50);
+}
+
+.item[data-open] .toggle {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+.item[data-open] .toggle::after {
+  rotate: 0deg;
+}
+
+/* Height animates through grid rows: 0fr → 1fr. */
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-slow) var(--ease-out);
+}
+
+.item[data-open] .panel {
+  grid-template-rows: 1fr;
+}
+
+.panelInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.answer {
+  grid-column: 2 / span 7;
+  max-width: var(--measure);
+  padding-bottom: var(--space-6);
+  color: var(--fg-muted);
+  opacity: 0;
+  translate: 0 0.6rem;
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    translate var(--dur-slow) var(--ease-out);
+}
+
+.item[data-open] .answer {
+  opacity: 1;
+  translate: none;
+  transition-delay: 80ms;
+}
+
+/* Without JS every answer is readable. */
+:global(html:not(.js)) .panel {
+  grid-template-rows: 1fr;
+}
+
+:global(html:not(.js)) .answer {
+  opacity: 1;
+  translate: none;
+}
+
+/* ── Closing ───────────────────────────────────────────────── */
+
+.foot {
+  grid-column: 1 / -1;
+  margin-top: var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.footText {
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--fs-h4);
+  color: var(--bone-100);
+}
+
+.footText > :first-child {
+  font-size: var(--fs-micro);
+  color: var(--accent-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (max-width: 900px) {
+  .heading,
+  .body {
+    grid-column: 1 / -1;
+  }
+
+  .answer {
+    grid-column: 2 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .trigger,
+  .panelInner {
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    column-gap: var(--space-3);
+  }
+
+  .index {
+    grid-column: 1;
+  }
+
+  .questionText {
+    grid-column: 2;
+    font-size: 1.1rem;
+  }
+
+  .toggle {
+    grid-column: 3;
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  .answer {
+    grid-column: 2 / -1;
+    font-size: 0.975rem;
+  }
+
+  .list {
+    padding: 0 var(--space-4);
+    backdrop-filter: none;
+    background: color-mix(in srgb, var(--ink-950) 78%, transparent);
+  }
+
+  .foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+:global(html.reduced-motion) .panel,
+:global(html.reduced-motion) .answer,
+:global(html.reduced-motion) .item::before,
+:global(html.reduced-motion) .toggle::after {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .answer,
+  .item::before,
+  .toggle::after,
+  .questionText {
+    transition: none;
+  }
+}

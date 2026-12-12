@@ -33,6 +33,7 @@ const CHIMES: Partial<Record<ChapterId, number>> = {
   work: 587.33,
   outcome: 659.25,
   studio: 523.25,
+  faq: 587.33,
 };
 
 class AudioEngine {
