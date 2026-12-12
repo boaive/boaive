@@ -39,3 +39,35 @@ export function topicMessage(topic: NeedTopic, brief = ""): string {
 export function similarProjectMessage(project: Pick<Project, "title">): string {
   return `Hi Boaive, I saw ${project.title} on your website and I'd like to build something similar for my business.`;
 }
+
+/**
+ * The follow-up Boaive sends a prospective client along with their quotation and proposal.
+ * Text only: nothing on the site sends it, and attachments are added by whoever does.
+ * The asterisks are WhatsApp bold.
+ */
+export function quotationMessage(clientName = "Rhaj Integrated Services"): string {
+  return `Hello Sir,
+
+Warm greetings from *Boaive!*
+
+Thank you for taking the time to discuss your requirements with us.
+
+We've attached the website development quotation and an initial digital marketing proposal for *${clientName}*.
+
+The digital marketing plan is a preliminary draft, and we can discuss and finalise the approach based on your requirements.
+
+You can explore more about us and our work here:
+
+*Our Website:* https://boaive.com
+
+*Some of Our Top Works:*
+• https://shapio3d.com
+• https://rtarium.com
+• https://veedo.space
+
+We'd be happy to connect and discuss things further, either in person or virtually, at your convenience.
+
+Looking forward to working together!
+
+*Team Boaive*`;
+}
