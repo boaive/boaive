@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { studioCopy } from "@/content/home";
+import { ClientStrip } from "@/components/clients/ClientStrip";
 import { Chapter, ChapterLabel } from "./Chapter";
 import styles from "./StudioSection.module.css";
 
@@ -38,6 +39,7 @@ export function StudioSection() {
             </li>
           ))}
         </ol>
+        <ClientStrip id="studio-clients" className={styles.clients} />
       </div>
     </Chapter>
   );

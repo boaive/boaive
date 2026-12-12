@@ -39,6 +39,10 @@
   margin-top: var(--space-7);
 }
 
+.clients {
+  grid-column: 1 / -1;
+}
+
 .principle {
   display: grid;
   align-content: start;

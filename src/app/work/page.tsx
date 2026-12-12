@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { archiveCopy, contactCopy, workCopy } from "@/content/home";
 import { orderedProjects, workGroups, type WorkGroupId } from "@/data/projects";
 import { introMessage, whatsappHref } from "@/lib/whatsapp";
+import { ClientStrip } from "@/components/clients/ClientStrip";
 import { ContactLinks } from "@/components/contact/ContactLinks";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Button } from "@/components/ui/Button";
@@ -106,6 +107,8 @@ export default function WorkIndexPage() {
         {groups.map((group) => (
           <ArchiveGroup key={group.id} id={group.id} projects={group.projects} />
         ))}
+
+        <ClientStrip id="archive-clients" className={styles.clients} />
 
         <section id="archive-contact" className={styles.cta} aria-labelledby="archive-cta-title">
           <div data-reveal="">

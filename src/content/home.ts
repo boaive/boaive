@@ -174,6 +174,10 @@ export const studioCopy = {
   ],
 } as const;
 
+export const clientsCopy = {
+  label: "Clients",
+} as const;
+
 export const contactCopy = {
   heading: "Let's build.",
   tagline: "Float your thrive.",

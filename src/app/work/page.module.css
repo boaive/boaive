@@ -311,6 +311,10 @@
   border-top: 1px solid var(--line);
 }
 
+.clients {
+  margin-top: var(--space-9);
+}
+
 /* ── Closing call to action ───────────────────────────────── */
 .cta {
   display: grid;
