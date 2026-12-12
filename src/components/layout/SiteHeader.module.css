@@ -110,6 +110,8 @@
   background: var(--ink-950);
   color: var(--fg);
   opacity: 1;
+  /* short (landscape) phones scroll the menu itself; never hand that scroll on to the page */
+  overscroll-behavior: contain;
   transition:
     opacity var(--dur) var(--ease-out),
     overlay var(--dur) allow-discrete,

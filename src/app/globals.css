@@ -138,7 +138,8 @@ html.reduced-motion [data-reveal] {
   translate: none;
 }
 
-html.dialog-open {
+html.dialog-open,
+html.menu-open {
   overflow: hidden;
 }
 

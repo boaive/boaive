@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { primaryNav, site } from "@/content/site";
-import { goToChapter } from "@/lib/navigation";
+import { getLenis, goToChapter } from "@/lib/navigation";
 import { introMessage, whatsappHref } from "@/lib/whatsapp";
 import { useStory } from "@/story/store";
 import { Logo } from "@/components/brand/Logo";
@@ -48,6 +48,15 @@ export function SiteHeader() {
     if (!menu) return;
     if (menuOpen && !menu.open) menu.showModal();
     if (!menuOpen && menu.open) menu.close();
+    if (!menuOpen) return;
+    // A modal dialog doesn't stop the page behind it from scrolling: hold it while the menu is open.
+    const root = document.documentElement;
+    root.classList.add("menu-open");
+    getLenis()?.stop();
+    return () => {
+      root.classList.remove("menu-open");
+      getLenis()?.start();
+    };
   }, [menuOpen]);
 
   return (
@@ -106,7 +115,7 @@ export function SiteHeader() {
         </button>
       </div>
 
-      <dialog ref={menuRef} className={styles.menu} aria-label="Menu" onClose={() => setMenuOpen(false)}>
+      <dialog ref={menuRef} className={styles.menu} aria-label="Menu" onClose={() => setMenuOpen(false)} data-lenis-prevent>
         <div className={styles.menuInner}>
           <div className={styles.menuBar}>
             <Logo />
