@@ -37,7 +37,7 @@ export const problemCopy = {
 export const capabilitiesCopy = {
   heading: "Built around what your business actually needs.",
   intro:
-    "We don't sell fixed packages. Most real projects combine a few of these.",
+    "Performance marketing, websites and digital experiences, custom software and creative digital marketing, connected by AI, automation and cloud.",
   close: {
     lead: "Doesn't fit a box? Good.",
     follow: "Bring the problem. We'll figure out what needs to be built.",

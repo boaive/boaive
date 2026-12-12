@@ -25,7 +25,7 @@ export const capabilities: Capability[] = [
   {
     id: "software",
     short: "Software",
-    name: "Custom Software & Platforms",
+    name: "Custom Software Development",
     headline: "The system behind the business.",
     description: "Business systems, portals, dashboards and APIs built around how you actually work.",
     items: ["Business systems", "Internal portals", "SaaS products", "Backend services", "API development"],
@@ -49,17 +49,17 @@ export const capabilities: Capability[] = [
   {
     id: "digital",
     short: "Web & Apps",
-    name: "Websites & Apps",
+    name: "Websites & Digital Experiences",
     headline: "Websites and apps people actually use.",
-    description: "Websites, web apps, online stores and mobile apps that are fast, findable and easy to update.",
-    items: ["Websites", "Web applications", "E-commerce", "Mobile applications"],
+    description: "Websites, interactive 3D experiences, web apps, online stores and mobile apps that are fast, findable and easy to update.",
+    items: ["Websites", "Interactive 3D experiences", "Web applications", "E-commerce", "Mobile applications"],
   },
   {
     id: "marketing",
     short: "Marketing",
-    name: "Digital Marketing",
-    headline: "Reach the people you want to work with.",
-    description: "B2B LinkedIn campaigns, Meta ads and campaign planning for both B2B and B2C businesses.",
-    items: ["B2B LinkedIn campaigns", "Meta ads", "Campaign planning for B2B & B2C"],
+    name: "Creative & Digital Marketing",
+    headline: "Performance marketing and creative that reach the right people.",
+    description: "Performance marketing on Meta, LinkedIn, YouTube and Google Ads, plus social media and content, for B2B and B2C businesses.",
+    items: ["Performance marketing", "Meta, LinkedIn, YouTube & Google Ads", "Social media management", "Content & brand communication"],
   },
 ];
