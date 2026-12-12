@@ -24,7 +24,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const plural = (n: number) => `${pad(n)} ${n === 1 ? "project" : "projects"}`;
 
 /** Client work leads with wide rows (the first few); everything else sits in the grid. */
-const FEATURE_ROWS = 2;
+const FEATURE_ROWS = 1;
 
 /** Drifting specks of light, placed deterministically so server and client agree. */
 const specks = Array.from({ length: 26 }, (_, i) => {

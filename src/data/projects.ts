@@ -1,4 +1,4 @@
-import type { MediaImage, Project, ProjectMedia } from "./types";
+import type { MediaImage, Project, ProjectMedia, ProjectStatus } from "./types";
 
 /**
  * Portfolio data.
@@ -46,15 +46,28 @@ function workMedia(slug: string, title: string, spec: MediaSpec): ProjectMedia {
   };
 }
 
+/** For work we have no screenshots of yet. Swap for `workMedia()` once captured. */
+function placeholderMedia(title: string): ProjectMedia {
+  const alt = `${title} — preview coming soon`;
+  return {
+    poster: { src: "/work/placeholder/poster.webp", alt, width: 1600, height: 1000 },
+    posterSmall: { src: "/work/placeholder/poster-sm.webp", alt, width: 800, height: 500 },
+    gallery: [],
+    mobile: [],
+    placeholder: true,
+  };
+}
+
 export const projects: Project[] = [
   {
     slug: "shapio3d",
     title: "Shapio 3D",
     kind: "client",
     featured: true,
-    type: "Customer journey + order-tracking portal",
+    type: "Motion-led website + order-tracking portal",
     industry: "3D printing & additive manufacturing",
     capabilities: ["software", "digital"],
+    tagline: "Innovation in motion. Literally.",
     summary:
       "The customer journey for a 3D printing company, end to end: from a first question or file upload to following an order in a tracking portal, with a website as the front door.",
     problem:
@@ -70,7 +83,7 @@ export const projects: Project[] = [
     ],
     technologies: ["React", "React Router", "Vite", "GSAP"],
     url: "https://shapio3d.com/",
-    status: "live",
+    status: "built",
     accent: "#1ed28c",
     media: workMedia("shapio3d", "Shapio 3D", {
       desktop: [
@@ -85,6 +98,159 @@ export const projects: Project[] = [
     }),
     reviewNote:
       "Problem/approach framing is written from the live site. Confirm with the team (brief, year, scope, admin side of the tracking portal) before launch.",
+  },
+  {
+    slug: "rtarium-marketing",
+    title: "RTARIUM",
+    kind: "client",
+    type: "Performance marketing",
+    industry: "B2B · Construction technology",
+    capabilities: ["marketing"],
+    tagline: "Taking innovation to the right audience.",
+    summary: "RTARIUM develops 3D basalt spacer mesh for reinforcing thin concrete elements.",
+    built: [
+      "Meta, LinkedIn, YouTube and Google Ads",
+      "Awareness and lead generation",
+    ],
+    technologies: [],
+    status: "ongoing",
+    accent: "#8fa3ad",
+    media: placeholderMedia("RTARIUM"),
+  },
+  {
+    slug: "rtarium-website",
+    title: "RTARIUM website",
+    kind: "client",
+    type: "Interactive 3D website by HEMISPHERE ONE",
+    industry: "B2B · Construction technology",
+    capabilities: ["digital"],
+    tagline: "Making the third dimension easier to understand.",
+    summary: "A premium multi-page site with interactive 3D product visuals.",
+    built: [
+      "Premium multi-page website",
+      "Interactive 3D product visuals",
+    ],
+    technologies: [],
+    url: "https://rtarium.com",
+    status: "built",
+    accent: "#8fa3ad",
+    media: placeholderMedia("RTARIUM website"),
+  },
+  {
+    slug: "jet-formwork",
+    title: "JET Formwork India",
+    kind: "client",
+    type: "Digital marketing",
+    industry: "B2B · Formwork systems",
+    capabilities: ["marketing"],
+    tagline: "Building visibility for the builders.",
+    summary: "Aluminium and plastic formwork systems.",
+    built: [
+      "Meta and LinkedIn marketing",
+      "Digital brand communication",
+      "Enquiry-focused marketing",
+    ],
+    technologies: [],
+    status: "ongoing",
+    accent: "#d9a441",
+    media: placeholderMedia("JET Formwork India"),
+  },
+  {
+    slug: "lamis",
+    title: "Lamis",
+    kind: "client",
+    type: "Social media & digital promotions",
+    industry: "B2C · Food & beverage",
+    capabilities: ["marketing"],
+    tagline: "Good food deserves good attention.",
+    summary: "A burger shop run from a food truck.",
+    built: [
+      "Social media management",
+      "Content publishing",
+      "Digital promotions",
+    ],
+    technologies: [],
+    status: "ongoing",
+    accent: "#e4572e",
+    media: placeholderMedia("Lamis"),
+  },
+  {
+    slug: "feel-laban",
+    title: "Feel Laban",
+    kind: "client",
+    type: "Social media & brand promotion",
+    industry: "B2C · Food & beverage",
+    capabilities: ["marketing"],
+    tagline: "Something refreshing. Something worth sharing.",
+    summary: "A laban-based dessert brand in Chennai.",
+    built: [
+      "Social media management",
+      "Content publishing",
+      "Brand promotion",
+    ],
+    technologies: [],
+    status: "ongoing",
+    accent: "#c98bb9",
+    media: placeholderMedia("Feel Laban"),
+  },
+  {
+    slug: "veedo",
+    title: "veedo.space",
+    kind: "client",
+    type: "Interactive website + product configurator",
+    industry: "Modular housing",
+    capabilities: ["digital"],
+    tagline: "From imagining a home to planning one.",
+    summary: "A modular housing brand with an interactive 3D site: explore, configure, then enquire.",
+    built: [
+      "Interactive 3D website",
+      "Product configurator",
+      "Explore → Configure → Enquire journey",
+    ],
+    technologies: [],
+    url: "https://veedo.space",
+    status: "built",
+    accent: "#7bb274",
+    media: placeholderMedia("veedo.space"),
+  },
+  {
+    slug: "hemisphere-one",
+    title: "Hemisphere One",
+    kind: "client",
+    type: "Interactive 3D brand website",
+    industry: "Concrete machinery, materials & formwork",
+    capabilities: ["digital"],
+    tagline: "Engineering complexity. Digital clarity.",
+    summary: "Concrete machinery, materials and formwork systems.",
+    built: [
+      "Interactive 3D brand website",
+    ],
+    technologies: [],
+    status: "in-development",
+    accent: "#5b8def",
+    media: placeholderMedia("Hemisphere One"),
+  },
+  {
+    slug: "bis",
+    title: "BIS",
+    kind: "client",
+    type: "Website + business software",
+    industry: "Metal fabrication",
+    capabilities: ["digital", "software"],
+    tagline: "One business. Two digital challenges.",
+    summary: "A metal fabrication company: a 3D website, plus centralised software to run the business. The front-end demo is ready.",
+    built: [
+      "3D website",
+      "Quotations",
+      "GST invoicing",
+      "Payroll calculations",
+      "Stock tracking",
+      "Production monitoring",
+    ],
+    technologies: [],
+    status: "in-development",
+    accent: "#9aa4b2",
+    media: placeholderMedia("BIS"),
   },
   {
     slug: "burger",
@@ -260,6 +426,16 @@ export const workGroups: { id: WorkGroupId; projects: Project[] }[] = [
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
+}
+
+const stageLabels: Partial<Record<ProjectStatus, string>> = {
+  ongoing: "Ongoing",
+  built: "Built",
+  "in-development": "In Development",
+};
+
+export function stageLabel(p: Pick<Project, "status">): string | undefined {
+  return stageLabels[p.status];
 }
 
 export function kindLabel(p: Pick<Project, "kind">): string {

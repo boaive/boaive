@@ -184,6 +184,12 @@
   letter-spacing: 0.02em;
 }
 
+.tagline {
+  margin-top: var(--space-4);
+  font-size: var(--fs-lede);
+  color: var(--bone-100);
+}
+
 .summary {
   margin-top: var(--space-4);
   max-width: 34rem;

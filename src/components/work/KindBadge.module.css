@@ -48,3 +48,17 @@
   border-radius: 1px;
   transform: rotate(45deg) scale(0.85);
 }
+
+/* Status (StageBadge): filled dot = done, hollow = still moving. */
+.badge[data-stage] {
+  border: 1px solid var(--line-strong);
+  color: var(--bone-100);
+}
+
+.badge[data-stage] .dot {
+  border: 1px solid var(--ember-400);
+}
+
+.badge[data-stage="built"] .dot {
+  background: var(--ember-400);
+}

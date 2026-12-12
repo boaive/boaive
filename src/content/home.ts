@@ -107,7 +107,7 @@ export const processCopy = {
 export const workCopy = {
   heading: "Things we've built.",
   intro:
-    "Client work first, then experiments: concept builds we made ourselves to explore how we'd approach a type of business. Each case study covers the problem, the solution, the features and the technology.",
+    "Client work first, then experiments: concept builds we made ourselves to explore how we'd approach a type of business. Each one has its own page with the scope, the screens and the status.",
   clientLabel: "Client work",
   labLabel: "Experiments & prototypes",
   labNote:
@@ -136,7 +136,7 @@ export const archiveCopy = {
   groups: {
     client: {
       title: "Client work",
-      intro: "Paid work for real businesses: what they needed, what we built, and where it runs today.",
+      intro: "Work for real businesses: what we've built, what we're running for them now and what's in development.",
     },
     lab: {
       title: "Experiments & prototypes",

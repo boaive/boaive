@@ -4,7 +4,7 @@ import { archiveCopy } from "@/content/home";
 import { capabilities } from "@/data/capabilities";
 import type { Project } from "@/data/types";
 import { ArrowRight, ArrowUpRight } from "@/components/ui/icons";
-import { KindBadge } from "./KindBadge";
+import { KindBadge, StageBadge } from "./KindBadge";
 import { ScreenPreview } from "./ScreenPreview";
 import styles from "./ArchiveCard.module.css";
 
@@ -49,6 +49,7 @@ export function ArchiveCard({ project, index, layout, flip = false, priority = f
         <p className={styles.meta}>
           <span className={`${styles.index} mono`}>{String(index + 1).padStart(2, "0")}</span>
           <KindBadge project={project} />
+          <StageBadge project={project} />
           {project.year ? <span className="mono">{project.year}</span> : null}
         </p>
 
@@ -60,6 +61,7 @@ export function ArchiveCard({ project, index, layout, flip = false, priority = f
         <p className={`${styles.type} mono`}>
           {project.type} · {project.industry}
         </p>
+        {project.tagline ? <p className={`${styles.tagline} serif`}>{project.tagline}</p> : null}
         <p className={styles.summary}>{project.summary}</p>
 
         {layout === "feature" ? (

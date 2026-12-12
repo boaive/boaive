@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { StepNav } from "@/components/ui/StepNav";
 import { ArrowRight, ArrowUpRight } from "@/components/ui/icons";
 import { CaseStudyButton } from "@/components/work/CaseStudyButton";
-import { KindBadge } from "@/components/work/KindBadge";
+import { KindBadge, StageBadge } from "@/components/work/KindBadge";
 import { Beats, Chapter, ChapterLabel } from "./Chapter";
 import styles from "./WorkSection.module.css";
 
@@ -62,6 +62,7 @@ export function WorkSection() {
             <div className={styles.projectText}>
               <p className={styles.projectMeta}>
                 <KindBadge project={project} />
+                <StageBadge project={project} />
                 <span className="mono">
                   {pad(i + 1)} / {total}
                 </span>

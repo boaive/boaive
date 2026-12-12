@@ -25,6 +25,10 @@ export async function generateMetadata(props: PageProps<"/work/[slug]">): Promis
   const project = getProject(slug);
   if (!project) return {};
   const title = `${project.title} — ${project.type}`;
+  // a "preview coming soon" card makes a poor share image: use the site's own instead
+  const share = project.media.placeholder
+    ? { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "Boaive" }
+    : { url: project.media.poster.src, width: project.media.poster.width, height: project.media.poster.height, alt: project.media.poster.alt };
   return {
     title,
     description: project.summary,
@@ -34,16 +38,9 @@ export async function generateMetadata(props: PageProps<"/work/[slug]">): Promis
       title: `${title} (${kindLabel(project)})`,
       description: project.summary,
       url: `/work/${project.slug}`,
-      images: [
-        {
-          url: project.media.poster.src,
-          width: project.media.poster.width,
-          height: project.media.poster.height,
-          alt: project.media.poster.alt,
-        },
-      ],
+      images: [share],
     },
-    twitter: { card: "summary_large_image", title, description: project.summary, images: [project.media.poster.src] },
+    twitter: { card: "summary_large_image", title, description: project.summary, images: [share.url] },
   };
 }
 

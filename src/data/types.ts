@@ -28,7 +28,8 @@ export interface ProcessStep {
  * - prototype:  internal R&D — a proof of concept, tool or technique we're trying out
  */
 export type ProjectKind = "client" | "experiment" | "prototype";
-export type ProjectStatus = "live" | "in-progress" | "archived";
+/** "ongoing", "built" and "in-development" show as a badge; "live" and "archived" don't. */
+export type ProjectStatus = "live" | "ongoing" | "built" | "in-development" | "archived";
 
 export interface MediaImage {
   src: string;
@@ -54,6 +55,8 @@ export interface ProjectMedia {
   gallery: MediaImage[];
   mobile: MediaImage[];
   video?: MediaVideo;
+  /** No screenshots yet: the poster is the shared "preview coming soon" image. */
+  placeholder?: boolean;
 }
 
 export interface Project {
@@ -70,9 +73,12 @@ export interface Project {
   industry: string;
   capabilities: CapabilityId[];
   year?: string;
+  /** The project's one-line pitch. */
+  tagline?: string;
   summary: string;
-  problem: string;
-  approach: string;
+  /** Leave both out until there is a real story to tell; `built` is then headed "Scope". */
+  problem?: string;
+  approach?: string;
   built: string[];
   technologies: string[];
   /** Only real, verifiable outcomes. Leave undefined rather than guessing. */

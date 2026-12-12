@@ -1,4 +1,4 @@
-import { kindLabel } from "@/data/projects";
+import { kindLabel, stageLabel } from "@/data/projects";
 import type { Project } from "@/data/types";
 import styles from "./KindBadge.module.css";
 
@@ -8,6 +8,19 @@ export function KindBadge({ project, className }: { project: Pick<Project, "kind
     <span className={[styles.badge, className].filter(Boolean).join(" ")} data-kind={project.kind}>
       <span className={styles.dot} aria-hidden="true" />
       {kindLabel(project)}
+    </span>
+  );
+}
+
+/** Where the work stands: Ongoing, Built or In Development. Renders nothing for other statuses. */
+export function StageBadge({ project }: { project: Pick<Project, "status"> }) {
+  const label = stageLabel(project);
+  if (!label) return null;
+  return (
+    <span className={styles.badge} data-stage={project.status}>
+      <span className={styles.dot} aria-hidden="true" />
+      <span className="sr-only">Status: </span>
+      {label}
     </span>
   );
 }

@@ -5,7 +5,7 @@ import type { Project } from "@/data/types";
 import { similarProjectMessage, whatsappHref } from "@/lib/whatsapp";
 import { Button } from "@/components/ui/Button";
 import { ArrowUpRight, WhatsAppIcon } from "@/components/ui/icons";
-import { KindBadge } from "./KindBadge";
+import { KindBadge, StageBadge } from "./KindBadge";
 import { ProjectVideo } from "./ProjectVideo";
 import styles from "./CaseStudy.module.css";
 
@@ -30,6 +30,7 @@ export function CaseStudy({ project, headingLevel = 2, headingId }: Props) {
       <header className={styles.header}>
         <div className={styles.badges}>
           <KindBadge project={project} />
+          <StageBadge project={project} />
           <span className="mono">{capabilityNames}</span>
         </div>
         <Heading id={headingId} className={`${styles.title} t-h1`}>
@@ -39,6 +40,7 @@ export function CaseStudy({ project, headingLevel = 2, headingId }: Props) {
           {project.type} — {project.industry}
           {project.year ? ` · ${project.year}` : ""}
         </p>
+        {project.tagline ? <p className={`${styles.summary} serif t-lede`}>{project.tagline}</p> : null}
         <p className={`${styles.summary} t-lede`}>{project.summary}</p>
         <div className={styles.actions}>
           {project.url ? (
@@ -78,30 +80,36 @@ export function CaseStudy({ project, headingLevel = 2, headingId }: Props) {
       )}
 
       <div className={styles.body}>
+        {project.problem ? (
+          <section className={styles.block}>
+            <Sub className={`${styles.blockTitle} mono`}>The problem</Sub>
+            <p>{project.problem}</p>
+          </section>
+        ) : null}
+        {project.approach ? (
+          <section className={styles.block}>
+            <Sub className={`${styles.blockTitle} mono`}>The solution</Sub>
+            <p>{project.approach}</p>
+          </section>
+        ) : null}
         <section className={styles.block}>
-          <Sub className={`${styles.blockTitle} mono`}>The problem</Sub>
-          <p>{project.problem}</p>
-        </section>
-        <section className={styles.block}>
-          <Sub className={`${styles.blockTitle} mono`}>The solution</Sub>
-          <p>{project.approach}</p>
-        </section>
-        <section className={styles.block}>
-          <Sub className={`${styles.blockTitle} mono`}>Key features</Sub>
+          <Sub className={`${styles.blockTitle} mono`}>{project.problem ? "Key features" : "Scope"}</Sub>
           <ul role="list" className={styles.built}>
             {project.built.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
         </section>
-        <section className={styles.block}>
-          <Sub className={`${styles.blockTitle} mono`}>Technology</Sub>
-          <ul role="list" className={styles.tags}>
-            {project.technologies.map((tech) => (
-              <li key={tech}>{tech}</li>
-            ))}
-          </ul>
-        </section>
+        {project.technologies.length ? (
+          <section className={styles.block}>
+            <Sub className={`${styles.blockTitle} mono`}>Technology</Sub>
+            <ul role="list" className={styles.tags}>
+              {project.technologies.map((tech) => (
+                <li key={tech}>{tech}</li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
         {project.outcome ? (
           <section className={styles.block}>
             <Sub className={`${styles.blockTitle} mono`}>Result</Sub>
@@ -121,25 +129,27 @@ export function CaseStudy({ project, headingLevel = 2, headingId }: Props) {
         ) : null}
       </div>
 
-      <section className={styles.gallery} aria-label={`${project.title} screens`}>
-        <Sub className={`${styles.blockTitle} mono`}>Screens</Sub>
-        <div className={styles.galleryGrid}>
-          {project.media.gallery.map((img) => (
-            <figure key={img.src} className={styles.shot}>
-              <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(max-width: 900px) 100vw, 720px" />
-            </figure>
-          ))}
-        </div>
-        {project.media.mobile.length ? (
-          <div className={styles.phones}>
-            {project.media.mobile.map((img) => (
-              <figure key={img.src} className={styles.phone}>
-                <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(max-width: 900px) 45vw, 240px" />
+      {project.media.gallery.length || project.media.mobile.length ? (
+        <section className={styles.gallery} aria-label={`${project.title} screens`}>
+          <Sub className={`${styles.blockTitle} mono`}>Screens</Sub>
+          <div className={styles.galleryGrid}>
+            {project.media.gallery.map((img) => (
+              <figure key={img.src} className={styles.shot}>
+                <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(max-width: 900px) 100vw, 720px" />
               </figure>
             ))}
           </div>
-        ) : null}
-      </section>
+          {project.media.mobile.length ? (
+            <div className={styles.phones}>
+              {project.media.mobile.map((img) => (
+                <figure key={img.src} className={styles.phone}>
+                  <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(max-width: 900px) 45vw, 240px" />
+                </figure>
+              ))}
+            </div>
+          ) : null}
+        </section>
+      ) : null}
     </article>
   );
 }
