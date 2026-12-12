@@ -174,6 +174,67 @@ export const studioCopy = {
   ],
 } as const;
 
+export const faqCopy = {
+  heading: "Questions worth asking.",
+  body: [
+    "The things people usually want to know before we start, answered in plain language.",
+    "Don't see yours? Ask us directly. A short message is enough.",
+  ],
+  items: [
+    {
+      q: "What exactly does Boaive do?",
+      a: "We bring technology, design and marketing together to solve business problems. From interactive websites and custom software to AI, automation, performance marketing and creative content, we build solutions around what your business actually needs.",
+    },
+    {
+      q: "What if I don't know exactly what my business needs?",
+      a: "That's a perfectly good starting point. Tell us about your business, your challenges or what you're trying to achieve. We'll explore the problem with you and work out the right approach.",
+    },
+    {
+      q: "Do you build custom websites and interactive 3D experiences?",
+      a: "Yes. We build everything from business websites and landing pages to interactive 3D experiences, product configurators, e-commerce platforms and web applications.",
+    },
+    {
+      q: "Can you develop software specifically for my business?",
+      a: "Yes. We develop custom software around how your business operates, including CRM systems, invoicing, quotations, inventory management, dashboards and workflow automation.",
+    },
+    {
+      q: "Do you provide performance marketing services?",
+      a: "Yes. We plan, create, manage and optimise advertising campaigns across Meta, Google, LinkedIn and YouTube, with a focus on reaching relevant audiences and generating meaningful business opportunities.",
+    },
+    {
+      q: "Do you handle social media and content creation?",
+      a: "Yes. We help businesses build their digital presence through creative design, content development, social media management, publishing and brand promotions.",
+    },
+    {
+      q: "Can you work with both B2B and B2C businesses?",
+      a: "Absolutely. Whether you're an industrial manufacturer looking for qualified business enquiries or a consumer brand looking to reach more customers, we adapt our approach to your audience and objectives.",
+    },
+    {
+      q: "Can you improve my existing website or business system?",
+      a: "Yes. Not everything needs to be rebuilt from scratch. We can evaluate your existing systems, identify what isn't working and explore improvements, integrations or automation.",
+    },
+    {
+      q: "How much does a project cost?",
+      a: "Every business has different requirements. Pricing depends on the scope, complexity and objectives of the project. We understand your requirements first and propose a suitable approach.",
+    },
+    {
+      q: "How long does it take to complete a project?",
+      a: "Timelines depend on the scope and complexity of the work. Once we understand your requirements, we establish a clear roadmap with milestones and expected delivery timelines.",
+    },
+    {
+      q: "Do you provide support after launch?",
+      a: "Yes. Launch is not necessarily the end of our work together. We can continue supporting your business through maintenance, improvements, updates and ongoing optimisation, depending on your requirements.",
+    },
+    {
+      q: "How do I get started?",
+      a: "Just start a conversation. You don't need a detailed brief or a complete plan. Tell us what you're trying to achieve, and we'll figure out what comes next.",
+    },
+  ],
+  closing: { label: "Still curious?", text: "Tell us what you're trying to do." },
+  whatsappCta: "Message us on WhatsApp",
+  contactCta: "Let's build",
+} as const;
+
 export const contactCopy = {
   heading: "Let's build.",
   tagline: "Float your thrive.",
