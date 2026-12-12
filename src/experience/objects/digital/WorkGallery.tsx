@@ -17,7 +17,7 @@ import {
   VideoTexture,
 } from "three";
 import { featuredProjects } from "@/data/projects";
-import { GALLERY, galleryPosition, galleryRotation, WALL, wallPosition } from "../../choreo/digitalLayout";
+import { GALLERY, galleryPosition, galleryRotation, WALL, wallPosition, wallScale } from "../../choreo/digitalLayout";
 import { clamp, damp, easeInOutCubic, lerp } from "../../math";
 
 /** Written by the digital world controller. */
@@ -160,7 +160,7 @@ export function WorkGallery() {
       holder.position.lerpVectors(pl.arc, pl.wall, e);
       holder.position.y += Math.sin(Math.PI * e) * 0.9;
       holder.rotation.y = pl.arcRot + angleDelta(pl.arcRot, WALL.rotation) * e;
-      holder.scale.setScalar(lerp(1, WALL.scale, e));
+      holder.scale.setScalar(lerp(1, wallScale(featuredProjects.length), e));
     });
   });
 

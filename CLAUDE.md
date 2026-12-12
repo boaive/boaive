@@ -58,7 +58,7 @@ Next.js 16 App Router (Turbopack) · React 19 · TypeScript · React Three Fiber
 ## Content rules (non-negotiable)
 
 - Never invent client results, metrics, testimonials or users. `outcome` stays undefined unless real.
-- Never present experiments/prototypes as client work. Client work: **Shapio 3D** (its copy has a `reviewNote` to confirm with the team before launch), RTARIUM (marketing and website), JET Formwork India, Lamis, Feel Laban, veedo.space, Hemisphere One and BIS — all but Shapio 3D still on placeholder screenshots. Clinic, Restaurant and Play are experiments.
+- Never present experiments/prototypes as client work. Client work: **Shapio 3D** (its copy has a `reviewNote` to confirm with the team before launch), RTARIUM (marketing and website), JET Formwork India, Lamis, Feel Laban, veedo.space, Hemisphere One and BIS — RTARIUM marketing, JET, Lamis, Feel Laban, Hemisphere One and BIS are still on placeholder screenshots. Clinic, Restaurant and Play are experiments.
 - Contact: WhatsApp **+91 98946 88279** (primary, `wa.me/919894688279`), Instagram **@boaive**, email **contact@boaive.com**, phone same number. LinkedIn **linkedin.com/company/boaive**. WhatsApp is always the primary CTA.
 - Copy is short and concrete; banned: "unlock", "revolutionize", "next-generation", "cutting-edge".
 

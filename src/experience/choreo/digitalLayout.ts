@@ -45,7 +45,7 @@ export const galleryRotation = (i: number, count: number) => {
 
 /**
  * End of the work chapter: the screens gather into one wall — the archive — facing the centre.
- * Filled row by row (2 columns up to 4 screens, then 3); a short last row is centred.
+ * Filled row by row (2 columns up to 6 screens, then 3); a short last row is centred.
  */
 export const WALL = {
   centre: new Vector3(0, 13.1, 8.6),
@@ -55,18 +55,22 @@ export const WALL = {
   rotation: Math.PI,
 };
 
+/** A third row needs smaller screens to stay inside the frame. */
+export const wallScale = (count: number) => (count > 4 ? 0.39 : WALL.scale);
+
 export function wallPosition(i: number, count: number, out = new Vector3()) {
-  const cols = count <= 2 ? Math.max(1, count) : count <= 4 ? 2 : 3;
+  const cols = count <= 2 ? Math.max(1, count) : count <= 6 ? 2 : 3;
   const rows = Math.ceil(count / cols);
   const row = Math.floor(i / cols);
   const col = i % cols;
   const inRow = row === rows - 1 ? count - row * cols : cols;
-  const w = GALLERY.width * WALL.scale + WALL.gap;
-  const h = GALLERY.height * WALL.scale + WALL.gap;
+  const w = GALLERY.width * wallScale(count) + WALL.gap;
+  const h = GALLERY.height * wallScale(count) + WALL.gap;
   // Seen from the centre, +x is on the viewer's left — so the first project reads top-left.
   return out.set(
     WALL.centre.x - (col - (inRow - 1) / 2) * w,
-    WALL.centre.y + ((rows - 1) / 2 - row) * h,
+    // the third row would otherwise reach down into the copy on phones
+    WALL.centre.y + ((rows - 1) / 2 - row) * h + (rows > 2 ? 0.45 : 0),
     WALL.centre.z,
   );
 }
