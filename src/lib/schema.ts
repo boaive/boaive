@@ -119,20 +119,6 @@ export function creativeWork(project: Project): Node {
   };
 }
 
-/** FAQPage for the home page's FAQ chapter (answers are rendered on the page, as Google requires). */
-export function faqPage(items: readonly { q: string; a: string }[]): Node {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "@id": `${site.url}/#faq`,
-    mainEntity: items.map(({ q, a }) => ({
-      "@type": "Question",
-      name: q,
-      acceptedAnswer: { "@type": "Answer", text: a },
-    })),
-  };
-}
-
 export function graph(...nodes: (Node | null | undefined)[]): Node {
   return { "@context": "https://schema.org", "@graph": nodes.filter(Boolean) };
 }

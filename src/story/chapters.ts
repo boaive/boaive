@@ -22,7 +22,6 @@ export const chapters = [
   { id: "work", title: "Work", depth: 140, world: "digital", length: { desktop: 1.8 + featured * 0.95, mobile: 1.6 + featured * 0.85 } },
   { id: "outcome", title: "Outcome", depth: 120, world: "digital", length: { desktop: 2.6, mobile: 2.3 } },
   { id: "studio", title: "Studio", depth: 80, world: "digital", length: { desktop: 2.2, mobile: 2.0 } },
-  { id: "faq", title: "FAQ", depth: 45, world: "digital", length: { desktop: 2.4, mobile: 3.2 } },
   { id: "contact", title: "Surface", depth: 12, world: "ocean", length: { desktop: 2.6, mobile: 2.3 } },
 ] as const;
 

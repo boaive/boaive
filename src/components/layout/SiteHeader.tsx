@@ -25,7 +25,7 @@ export function SiteHeader() {
 
   // Flowing content scrolls under the header: give it a backing there.
   // (The pinned chapters of the home story keep it clear: their stages are laid out around it.)
-  const overFlow = active === "stack" || active === "usecases" || active === "studio" || active === "faq";
+  const overFlow = active === "stack" || active === "usecases" || active === "studio";
   useEffect(() => {
     const header = headerRef.current;
     if (!header) return;

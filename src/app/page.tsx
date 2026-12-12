@@ -7,7 +7,6 @@ import { ScrollDirector } from "@/components/motion/ScrollDirector";
 import { CapabilitiesSection } from "@/components/sections/CapabilitiesSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { DiveSection } from "@/components/sections/DiveSection";
-import { FaqSection } from "@/components/sections/FaqSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { OutcomeSection } from "@/components/sections/OutcomeSection";
 import { ProblemSection } from "@/components/sections/ProblemSection";
@@ -44,7 +43,6 @@ export default function HomePage() {
         <WorkSection />
         <OutcomeSection />
         <StudioSection />
-        <FaqSection />
         <ContactSection />
       </main>
 
